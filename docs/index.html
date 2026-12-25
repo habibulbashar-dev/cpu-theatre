@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CPU Theatre</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Write RISC-V assembly and watch a processor perform it, one step at a time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c0d1b'/%3E%3Cpath d='M0 0h32v6H0zM0 6h9q0 14-9 20zM32 6h-9q0 14 9 20z' fill='%23c0182f'/%3E%3Crect x='11' y='14' width='10' height='10' rx='2' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Limelight&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><h1>CPU Theatre</h1><p>Write RISC-V assembly and watch the processor perform it.</p></div></header>
+
+<main class="wrap">
+<section class="show" aria-label="The stage">
+  <div id="house"><svg id="stage" role="img" aria-label="The parts of the processor and the values moving between them"></svg></div>
+  <ol id="acts"><li>Fetch</li><li>Decode</li><li>Execute</li><li>Memory</li><li>Write back</li></ol>
+  <p id="line" aria-live="polite"></p>
+  <div class="bar" role="group" aria-label="Controls">
+    <button id="play" class="main" type="button">Play</button>
+    <button id="back" type="button">Back</button>
+    <button id="step" type="button">Next step</button>
+    <button id="skip" type="button">Next instruction</button>
+    <button id="end" type="button">Run to the end</button>
+    <button id="reset" type="button">Start again</button>
+    <label for="speed">Speed <select id="speed"><option value="0">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option><option value="3">Very fast</option></select></label>
+  </div>
+</section>
+
+<section class="script" aria-labelledby="hs">
+  <h2 id="hs">Program</h2>
+  <label for="pick" class="row">Example <select id="pick"></select></label>
+  <div id="edit"><div id="marks" aria-hidden="true"></div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Assembly program"></textarea></div>
+  <ul id="faults" role="alert"></ul>
+</section>
+
+<section class="word" aria-labelledby="hw">
+  <h2 id="hw">The instruction in bits</h2>
+  <p id="says" class="soft"></p>
+  <div id="bits"></div>
+</section>
+
+<section class="cast" aria-labelledby="hr">
+  <div class="top"><h2 id="hr">Registers</h2><label for="base">Show as <select id="base"><option value="10">Decimal</option><option value="16">Hexadecimal</option></select></label></div>
+  <ul id="regs"></ul>
+</section>
+
+<section class="seats" aria-labelledby="hm">
+  <h2 id="hm">Memory</h2>
+  <div id="data"></div>
+  <h3>Output</h3>
+  <pre id="out"></pre>
+</section>
+</main>
+
+<section class="help"><div class="wrap">
+  <h2>What the processor understands</h2>
+  <div class="cols">
+    <div><h3>Arithmetic and logic</h3><p><code>add sub and or xor sll srl sra slt sltu</code></p><p>With a number: <code>addi andi ori xori slli srli srai slti sltiu</code></p><p><code>mul mulh mulhu mulhsu div divu rem remu</code></p></div>
+    <div><h3>Memory</h3><p>Read: <code>lw lh lb lhu lbu</code></p><p>Write: <code>sw sh sb</code></p><p>Data: <code>.data .word .half .byte .string .space .equ</code></p></div>
+    <div><h3>Jumps</h3><p><code>beq bne blt bge bltu bgeu jal jalr</code></p><p>Shorthand: <code>j call ret beqz bnez bgt ble</code></p><p>Also: <code>li la mv not neg nop lui auipc</code></p></div>
+    <div><h3>Printing with ecall</h3><p>Put a number in <code>a7</code> and the value in <code>a0</code>.</p><p><code>1</code> number, <code>4</code> text, <code>11</code> letter, <code>34</code> hexadecimal, <code>10</code> stop</p></div>
+  </div>
+  <h3>How true is the show?</h3>
+  <p>The instructions are real. This is the RISC-V RV32I base set with the M extension for multiplying and dividing. Each line becomes its true 32-bit word, and the processor reads it back from memory.</p>
+  <p>The stage is simplified. It shows one instruction at a time, finished before the next begins. Real processors overlap many instructions and keep copies of memory in caches.</p>
+</div></section>
+<footer><div class="wrap"><p>Made by Md Habibul Bashar. <a href="https://github.com/panda6999/cpu-theatre">Code</a> · <a href="https://panda6999.github.io/ulta/">Ulta</a> · <a href="https://panda6999.github.io/monpura/">Monpura</a></p></div></footer>
+<script src="core.js"></script>
+<script src="examples.js"></script>
+<script src="stage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
