@@ -2,7 +2,7 @@
 
 **Write RISC-V assembly and watch a processor perform it, one step at a time.**
 
-[**Open CPU Theatre**](https://panda6999.github.io/cpu-theatre/)
+[**Open CPU Theatre**](https://habibulbashar-dev.github.io/cpu-theatre/)
 
 ![The stage during a load instruction: the program on the left, and the parts of the processor lit by spotlights on the right](docs/preview.png)
 
